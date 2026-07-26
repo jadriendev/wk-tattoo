@@ -13,10 +13,11 @@ function closeMenu() {
     overlay.classList.add("opacity-0", "invisible");
 }
 
-menuBtn.addEventListener("click", openMenu);
-closeBtn.addEventListener("click", closeMenu);
-overlay.addEventListener("click", closeMenu);
-
+if (menuBtn && closeBtn && sidebar && overlay) {
+    menuBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", closeMenu);
+}
 
 const reviews = [
     {
@@ -96,59 +97,62 @@ const nextBtn = document.getElementById("nextReview");
 const prevBtnMobile = document.getElementById("prevReviewMobile");
 const nextBtnMobile = document.getElementById("nextReviewMobile");
 
-let current = 0;
+if (card && reviewText && reviewName && reviewStars) {
 
-function loadReview(index) {
-    reviewText.textContent = `"${reviews[index].text}"`;
-    reviewName.textContent = reviews[index].name;
-    reviewStars.innerHTML = reviews[index].stars;
-}
+    let current = 0;
 
-function animateReview(index) {
-    card.classList.add("opacity-0", "translate-y-6", "scale-95");
+    function loadReview(index) {
+        reviewText.textContent = `"${reviews[index].text}"`;
+        reviewName.textContent = reviews[index].name;
+        reviewStars.innerHTML = reviews[index].stars;
+    }
 
-    setTimeout(() => {
-        loadReview(index);
+    function animateReview(index) {
+        card.classList.add("opacity-0", "translate-y-6", "scale-95");
 
-        card.classList.remove("opacity-0", "translate-y-6", "scale-95");
-    }, 300);
-}
+        setTimeout(() => {
+            loadReview(index);
+            card.classList.remove("opacity-0", "translate-y-6", "scale-95");
+        }, 300);
+    }
 
-loadReview(current);
+    loadReview(current);
 
-if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-        current = (current + 1) % reviews.length;
-        animateReview(current);
-    });
-}
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            current = (current + 1) % reviews.length;
+            animateReview(current);
+        });
+    }
 
-if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-        current = (current - 1 + reviews.length) % reviews.length;
-        animateReview(current);
-    });
-}
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            current = (current - 1 + reviews.length) % reviews.length;
+            animateReview(current);
+        });
+    }
 
-if (nextBtnMobile) {
-    nextBtnMobile.addEventListener("click", () => {
-        current = (current + 1) % reviews.length;
-        animateReview(current);
-    });
-}
+    if (nextBtnMobile) {
+        nextBtnMobile.addEventListener("click", () => {
+            current = (current + 1) % reviews.length;
+            animateReview(current);
+        });
+    }
 
-if (prevBtnMobile) {
-    prevBtnMobile.addEventListener("click", () => {
-        current = (current - 1 + reviews.length) % reviews.length;
-        animateReview(current);
-    });
-}
+    if (prevBtnMobile) {
+        prevBtnMobile.addEventListener("click", () => {
+            current = (current - 1 + reviews.length) % reviews.length;
+            animateReview(current);
+        });
+    }
 
-if (reviews.length > 1) {
-    setInterval(() => {
-        current = (current + 1) % reviews.length;
-        animateReview(current);
-    }, 10000);
+    if (reviews.length > 1) {
+        setInterval(() => {
+            current = (current + 1) % reviews.length;
+            animateReview(current);
+        }, 10000);
+    }
+
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -161,3 +165,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+const tattooForm = document.getElementById("tattooForm");
+const successModal = document.getElementById("successModal");
+const closeModalBtn = document.getElementById("closeModal");
+
+if (tattooForm) {
+    tattooForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(tattooForm);
+
+        try {
+            const response = await fetch(tattooForm.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                successModal.classList.remove("hidden");
+                tattooForm.reset();
+            } else {
+                alert("Something went wrong.");
+            }
+        } catch (error) {
+            alert("Failed to submit.");
+        }
+    });
+}
+
+if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", () => {
+        successModal.classList.add("hidden");
+    });
+}

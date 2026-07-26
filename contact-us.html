@@ -103,7 +103,7 @@
         <section style="font-family: 'Bebas Neue';" class="py-10 lg:py-16 px-2 bg-gradient-to-br from-black via-zinc-900 to-black">
             <h1 class="text-white text-center text-3xl lg:text-4xl mb-10">Join our family</h1>
         
-            <form action="https://formspree.io/f/xrenozbn" method="POST" class="text-white rounded-xl mx-auto max-w-5xl py-5 px-5">
+            <form id="tattooForm" action="https://formspree.io/f/xrenozbn" method="POST" class="text-white rounded-xl mx-auto max-w-5xl py-5 px-5">
                 <div class="flex items-center justify-center flex-col gap-16 flex-col">
                     <div class="flex items-center justify-center w-full gap-4 lg:flex-row flex-col">
                         <input class="lg:mb-0 mb-10 border-b-2 border-gray-400 py-2 outline-none focus:border-red-500 bg-transparent w-full" type="text" placeholder="Enter your firstname *" name="first_name" required>
@@ -207,6 +207,36 @@
             </div>
         </footer>
     </header>
+
+    <div id="successModal" class="fixed inset-0 bg-black/70 flex items-center justify-center hidden z-50">
+        <div class="bg-zinc-900 rounded-2xl px-10 py-8 text-center border border-zinc-700 max-w-sm w-[90%]">
+            <div class="w-20 h-20 rounded-full border-4 border-green-500 flex items-center justify-center mx-auto mb-5">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="w-10 h-10 text-green-500"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+
+            <h2 class="text-white text-2xl mb-2" style="font-family:'Bebas Neue';">
+                Submitted Successfully
+            </h2>
+
+            <p class="text-gray-400 text-sm mb-6">
+                Thank you! We'll contact you soon.
+            </p>
+
+            <button id="closeModal"
+                class="bg-white hover:bg-gray-600 transition px-6 py-2 rounded-lg text-black">
+                Close
+            </button>
+
+        </div>
+    </div>
 </body>
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="script.js"></script>
